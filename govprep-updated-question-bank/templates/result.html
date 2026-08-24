@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Result{% endblock %}
+{% block content %}<div class="container py-5"><div class="result-box text-center"><div class="display-3">{{ '🏆' if result.accuracy >= 80 else '💪' }}</div><h1>Test Completed!</h1><p class="text-muted">{{ result.exam }} Practice Test</p><div class="score-circle">{{ result.score }}/{{ result.total }}<small>{{ result.accuracy }}% Accuracy</small></div>
+<div class="row g-3 text-start mt-4"><div class="col-md-4"><div class="mini">Correct<br><b>{{ result.score }}</b></div></div><div class="col-md-4"><div class="mini">Wrong<br><b>{{ result.total-result.score }}</b></div></div><div class="col-md-4"><div class="mini">Accuracy<br><b>{{ result.accuracy }}%</b></div></div></div>
+<a class="btn btn-primary mt-4" href="{{ url_for('exams') }}">Take Another Test</a> <a class="btn btn-outline-secondary mt-4" href="{{ url_for('dashboard') }}">View Dashboard</a></div>
+<h3 class="fw-bold mt-5">Answer Review</h3>{% for a in result.answers %}<div class="review {{ 'correct' if a.correct else 'wrong' }}"><b>{{ loop.index }}. {{ a.question }}</b><br>Your answer: {{ a.selected or 'Not answered' }}<br>Correct answer: <b>{{ a.answer }}</b><br><small>💡 {{ a.explanation }}</small></div>{% endfor %}
+</div>{% endblock %}

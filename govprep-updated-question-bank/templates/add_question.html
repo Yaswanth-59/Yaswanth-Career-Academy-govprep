@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Add Question{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-8">
+<div class="card p-4 p-md-5"><h1 class="fw-bold">➕ Add Question</h1><p class="text-muted">Create a question directly from the website. It will be saved to SQLite and immediately available in quizzes.</p>
+<form method="post">
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Exam</label><select name="exam" class="form-select" required>{% for e in exams %}<option>{{e.name}}</option>{% endfor %}</select></div>
+<div class="col-md-6"><label class="form-label">Subject</label><input name="subject" class="form-control" placeholder="e.g. Quant, Reasoning, GK" required></div>
+<div class="col-12"><label class="form-label">Question</label><textarea name="question" class="form-control" rows="3" required placeholder="Enter your question"></textarea></div>
+<div class="col-md-6"><label class="form-label">Option A</label><input name="option_a" class="form-control" required></div>
+<div class="col-md-6"><label class="form-label">Option B</label><input name="option_b" class="form-control" required></div>
+<div class="col-md-6"><label class="form-label">Option C</label><input name="option_c" class="form-control" required></div>
+<div class="col-md-6"><label class="form-label">Option D</label><input name="option_d" class="form-control" required></div>
+<div class="col-12"><label class="form-label">Correct Answer</label><select name="answer" class="form-select" required>
+<option value="">Select the correct option text</option>
+<option value="">(Choose after entering options)</option></select>
+<div class="form-text">The answer must exactly match one option.</div></div>
+<div class="col-12"><label class="form-label">Explanation</label><textarea name="explanation" class="form-control" rows="3" required placeholder="Explain the correct answer"></textarea></div>
+<div class="col-12 d-flex gap-2"><button class="btn btn-primary btn-lg">💾 Save Question</button><a href="{{url_for('question_bank')}}" class="btn btn-outline-secondary btn-lg">Cancel</a></div>
+</div></form></div></div></div></div>
+{% endblock %}
+{% block scripts %}<script>
+const form=document.querySelector('form'); const select=document.querySelector('select[name="answer"]');
+const opts=[...document.querySelectorAll('input[name^="option_"]')];
+function refreshAnswers(){select.innerHTML='<option value="">Select correct answer</option>';opts.forEach((i,idx)=>{if(i.value.trim()){let o=document.createElement('option');o.value=i.value;o.textContent=String.fromCharCode(65+idx)+'. '+i.value;select.appendChild(o)}})}
+opts.forEach(i=>i.addEventListener('input',refreshAnswers)); refreshAnswers();
+</script>{% endblock %}

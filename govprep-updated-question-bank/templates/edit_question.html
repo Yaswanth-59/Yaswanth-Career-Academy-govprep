@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Edit Question{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-8"><div class="card p-4 p-md-5">
+<h1 class="fw-bold">✏️ Edit Question</h1>
+<form method="post"><div class="row g-3">
+<div class="col-md-6"><label class="form-label">Exam</label><select name="exam" class="form-select">{% for e in exams %}<option {% if e.name==q.exam %}selected{% endif %}>{{e.name}}</option>{% endfor %}</select></div>
+<div class="col-md-6"><label class="form-label">Subject</label><input name="subject" class="form-control" value="{{q.subject}}" required></div>
+<div class="col-12"><label class="form-label">Question</label><textarea name="question" class="form-control" rows="3" required>{{q.question}}</textarea></div>
+<div class="col-md-6"><label class="form-label">Option A</label><input name="option_a" class="form-control" value="{{q.option_a}}" required></div>
+<div class="col-md-6"><label class="form-label">Option B</label><input name="option_b" class="form-control" value="{{q.option_b}}" required></div>
+<div class="col-md-6"><label class="form-label">Option C</label><input name="option_c" class="form-control" value="{{q.option_c}}" required></div>
+<div class="col-md-6"><label class="form-label">Option D</label><input name="option_d" class="form-control" value="{{q.option_d}}" required></div>
+<div class="col-12"><label class="form-label">Correct Answer</label><select name="answer" class="form-select" required>
+{% for o in [q.option_a,q.option_b,q.option_c,q.option_d] %}<option value="{{o}}" {% if o==q.answer %}selected{% endif %}>{{o}}</option>{% endfor %}
+</select></div>
+<div class="col-12"><label class="form-label">Explanation</label><textarea name="explanation" class="form-control" rows="3" required>{{q.explanation}}</textarea></div>
+<div class="col-12"><button class="btn btn-primary btn-lg">💾 Update Question</button> <a href="{{url_for('question_bank')}}" class="btn btn-outline-secondary btn-lg">Cancel</a></div>
+</div></form></div></div></div></div>
+{% endblock %}

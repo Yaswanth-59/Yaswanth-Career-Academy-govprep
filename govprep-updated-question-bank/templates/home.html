@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GovPrep - Home</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #172033;
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: #172b6b;
+        }
+
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #172b6b,
+                #3156c9
+            );
+
+            color: white;
+            padding: 75px 0;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: #ffd43b;
+        }
+
+        .hero-card {
+            background: white;
+            color: #172033;
+            border-radius: 22px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .stat {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .stat small {
+            display: block;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .stat b {
+            font-size: 30px;
+            color: #172b6b;
+        }
+
+        .section-title {
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .exam-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .exam-card .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .exam-card h4 {
+            font-weight: 700;
+        }
+
+        .quick-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .quick-icon {
+            font-size: 45px;
+        }
+
+        footer {
+            margin-top: 70px;
+            background: #10182d;
+            color: white;
+            padding: 35px 0;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand brand"
+           href="{{ url_for('index') }}">
+
+            🎓 GovPrep
+
+        </a>
+
+
+        <div class="d-flex gap-2">
+
+            <a href="{{ url_for('exams') }}"
+               class="btn btn-primary">
+
+                Exams
+
+            </a>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn btn-outline-primary">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <span class="badge bg-light text-primary mb-3">
+
+                    🇮🇳 YASWANTH CAREER ACADEMY
+
+                </span>
+
+                <h1>
+
+                    Prepare for your
+                    <span>Government Job</span>
+                    dream.
+
+                </h1>
+
+                <p class="lead mt-3">
+
+                    Practice exam-wise questions,
+                    take timed mock tests, add your
+                    own questions and track your
+                    performance.
+
+                </p>
+
+
+                <div class="mt-4">
+
+                    <a href="{{ url_for('exams') }}"
+                       class="btn btn-light btn-lg me-2">
+
+                        Start Practice →
+
+                    </a>
+
+
+                    <a href="{{ url_for('question_bank') }}"
+                       class="btn btn-outline-light btn-lg">
+
+                        📚 Question Bank
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-5">
+
+                <div class="hero-card">
+
+                    <div style="font-size:60px;">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Daily Challenge
+                    </h3>
+
+                    <p class="text-muted">
+                        10 Questions • 10 Minutes
+                    </p>
+
+                    <a href="{{ url_for('quiz', exam='SSC') }}"
+                       class="btn btn-primary">
+
+                        Take SSC Test
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<div class="container py-5">
+
+    <div class="row g-3">
+
+        <div class="col-md-3">
+
+            <div class="stat">
+
+                <small>
+                    Total Questions
+                </small>
+
+                <b>
+                    {{ questions }}
+                </b>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="stat">
+
+                <small>
+                    Tests Attempted
+                </small>
+
+                <b>
+                    {{ attempted }}
+                </b>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="stat">
+
+                <small>
+                    Average Accuracy
+                </small>
+
+                <b>
+                    {{ accuracy }}%
+                </b>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="stat">
+
+                <small>
+                    Exams
+                </small>
+
+                <b>
+                    {{ exams|length }}
+                </b>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- EXAMS -->
+
+<div class="container py-4">
+
+    <h2 class="section-title">
+        Choose Your Exam
+    </h2>
+
+    <div class="row g-4">
+
+        {% for e in exams %}
+
+        <div class="col-md-4">
+
+            <div class="exam-card">
+
+                <div class="icon">
+                    {{ e.icon }}
+                </div>
+
+                <h4>
+                    {{ e.name }}
+                </h4>
+
+                <p class="text-muted">
+                    {{ e.desc }}
+                </p>
+
+                <a href="{{ url_for('quiz', exam=e.name) }}"
+                   class="btn btn-primary">
+
+                    Practice Now →
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="container py-5">
+
+    <h2 class="section-title">
+        Quick Actions
+    </h2>
+
+    <div class="row g-4">
+
+
+        <div class="col-md-4">
+
+            <div class="quick-card text-center">
+
+                <div class="quick-icon">
+                    📚
+                </div>
+
+                <h4 class="mt-3">
+                    Question Bank
+                </h4>
+
+                <p class="text-muted">
+
+                    Search and practice all
+                    available questions.
+
+                </p>
+
+                <a href="{{ url_for('question_bank') }}"
+                   class="btn btn-outline-primary">
+
+                    Open Question Bank
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="quick-card text-center">
+
+                <div class="quick-icon">
+                    ➕
+                </div>
+
+                <h4 class="mt-3">
+                    Add Question
+                </h4>
+
+                <p class="text-muted">
+
+                    Add your own questions
+                    to the preparation database.
+
+                </p>
+
+                <a href="{{ url_for('add_question') }}"
+                   class="btn btn-outline-success">
+
+                    Add Question
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="quick-card text-center">
+
+                <div class="quick-icon">
+                    📊
+                </div>
+
+                <h4 class="mt-3">
+                    My Dashboard
+                </h4>
+
+                <p class="text-muted">
+
+                    Check your scores,
+                    attempts and accuracy.
+
+                </p>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="btn btn-outline-dark">
+
+                    View Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RECENT ATTEMPTS -->
+
+{% if attempts %}
+
+<div class="container py-4">
+
+    <h2 class="section-title">
+        Recent Attempts
+    </h2>
+
+    <div class="table-responsive bg-white rounded-4 p-3 shadow-sm">
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Exam</th>
+                    <th>Score</th>
+                    <th>Accuracy</th>
+                    <th>Date</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for a in attempts %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ a.exam }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ a.score }}/{{ a.total }}
+                    </td>
+
+                    <td>
+
+                        {% if a.accuracy >= 80 %}
+
+                        <span class="badge text-bg-success">
+                            {{ a.accuracy|int }}%
+                        </span>
+
+                        {% elif a.accuracy >= 50 %}
+
+                        <span class="badge text-bg-warning">
+                            {{ a.accuracy|int }}%
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge text-bg-danger">
+                            {{ a.accuracy|int }}%
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ a.created_at }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container text-center">
+
+        <h5>
+            🏫 Yaswanth Career Academy
+        </h5>
+
+        <p class="mb-0">
+            GovPrep — Your Government Job Preparation Partner
+        </p>
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>
